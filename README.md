@@ -1,14 +1,14 @@
 # Pitch Windows Desktop
 
-## Download and run
+[Download Pitch for Windows x64](https://github.com/RishiNxp/pitch-desktop/releases/latest/download/Pitch-Windows-x64-Setup.exe)
 
-1. [Download the latest Windows release](https://github.com/RishiNxp/pitch-desktop/releases/latest/download/Pitch-Windows-x64.zip).
-2. In File Explorer, right click the ZIP and choose **Extract All**.
-3. Open the extracted **Pitch** folder and run **Pitch.exe**.
+Run the installer, then launch Pitch from the Start menu.
 
-Keep the extracted folder intact. The ZIP includes the portable app runtime, and Pitch runs offline. The current Windows release is unsigned, so Windows may show a download warning.
+**Already using the portable ZIP?** In your existing Pitch app, click **Save file** before switching. In the installed app choose **Open saved layout** and select the JSON. Existing JSON files also open directly. Your portable version keeps its own autosave.
 
-## Build and release
+Future updates appear on the welcome screen. Choose **Install and restart** or **Later**. You can continue working offline. [Windows release details](https://github.com/RishiNxp/pitch-desktop/releases/latest)
+
+## Legacy portable Electron build
 
 Use Windows and Node.js 22.12 or newer. Clone this repository, install dependencies, run the logic checks, and build the portable ZIP:
 
@@ -20,7 +20,7 @@ npm test
 .\Build-Windows.ps1
 ~~~
 
-To publish an update, commit and push your changes to **main**, then push a new, unused version tag. For example:
+For the legacy ZIP workflow, commit and push your changes to **main**, then push a new, unused version tag. For example:
 
 ~~~sh
 git add -A
@@ -38,3 +38,4 @@ The version tag starts the Windows packaging workflow. After it succeeds, the ne
 npm ci
 npm run dev
 ~~~
+

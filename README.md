@@ -1,4 +1,4 @@
-# Pitch for Windows
+# Pitch for Windows 1.3.2
 
 [Download Pitch for Windows x64](https://github.com/RishiNxp/pitch-desktop/releases/latest/download/Pitch-Windows-x64-Setup.exe) · [Release notes](https://github.com/RishiNxp/pitch-desktop/releases/latest) · [Web editor](https://rishinxp.github.io/pitch-web/)
 
@@ -6,7 +6,7 @@ Run the EXE and launch Pitch from Start. The per-user installer may download Web
 
 ## Update and transfer layouts
 
-On the welcome screen choose **Install and restart**, or **Later** to keep working. Use **Save file** to back up layouts before switching apps. The portable build, installed app and web editor each keep a separate autosave. Choose **Open saved layout** in the new app to import the JSON.
+Windows 1.3.2 releases the update check when you dismiss it or open the editor. On the welcome screen choose **Install and restart**, or **Later** to keep working. Use **Save file** to back up layouts before switching apps. The portable build, installed app and web editor each keep a separate autosave. Choose **Open saved layout** in the new app to import the JSON.
 
 ## Build the shared editor
 

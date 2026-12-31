@@ -1,6 +1,6 @@
 # Pitch for Windows 1.3.2
 
-[Download Pitch for Windows x64](https://github.com/RishiNxp/pitch-desktop/releases/latest/download/Pitch-Windows-x64-Setup.exe) · [Release notes](https://github.com/RishiNxp/pitch-desktop/releases/latest) · [Web editor](https://rishinxp.github.io/pitch-web/)
+[Download Pitch for Windows x64](https://github.com/RishiNxp/pitch-desktop/releases/latest/download/Pitch-Windows-x64-Setup.exe) · [Release notes](https://github.com/RishiNxp/pitch-desktop/releases/latest) · [Web editor](https://pitch-app.pages.dev/)
 
 Run the EXE and launch Pitch from Start. The per-user installer may download WebView2 if needed. Windows may warn about an unknown publisher. The signature accompanying the installer is for the Pitch updater. The installer has no Authenticode certificate.
 

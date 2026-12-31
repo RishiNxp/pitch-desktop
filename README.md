@@ -1,41 +1,26 @@
-# Pitch Windows Desktop
+# Pitch for Windows
 
-[Download Pitch for Windows x64](https://github.com/RishiNxp/pitch-desktop/releases/latest/download/Pitch-Windows-x64-Setup.exe)
+[Download Pitch for Windows x64](https://github.com/RishiNxp/pitch-desktop/releases/latest/download/Pitch-Windows-x64-Setup.exe) · [Release notes](https://github.com/RishiNxp/pitch-desktop/releases/latest) · [Web editor](https://rishinxp.github.io/pitch-web/)
 
-Run the installer, then launch Pitch from the Start menu.
+Run the EXE and launch Pitch from Start. The per-user installer may download WebView2 if needed. Windows may warn about an unknown publisher. The signature accompanying the installer is for the Pitch updater. The installer has no Authenticode certificate.
 
-**Already using the portable ZIP?** In your existing Pitch app, click **Save file** before switching. In the installed app choose **Open saved layout** and select the JSON. Existing JSON files also open directly. Your portable version keeps its own autosave.
+## Update and transfer layouts
 
-Future updates appear on the welcome screen. Choose **Install and restart** or **Later**. You can continue working offline. [Windows release details](https://github.com/RishiNxp/pitch-desktop/releases/latest)
+On the welcome screen choose **Install and restart**, or **Later** to keep working. Use **Save file** to back up layouts before switching apps. The portable build, installed app and web editor each keep a separate autosave. Choose **Open saved layout** in the new app to import the JSON.
 
-## Legacy portable Electron build
+## Build the shared editor
 
-Use Windows and Node.js 22.12 or newer. Clone this repository, install dependencies, run the logic checks, and build the portable ZIP:
+Use Node 24 with the checked-in lockfile.
 
 ~~~powershell
-git clone https://github.com/RishiNxp/pitch-desktop.git
-cd pitch-desktop
 npm ci
 npm test
-.\Build-Windows.ps1
-~~~
-
-For the legacy ZIP workflow, commit and push your changes to **main**, then push a new, unused version tag. For example:
-
-~~~sh
-git add -A
-git commit -m "Describe the desktop update"
-git push origin main
-git tag v1.1.2
-git push origin v1.1.2
-~~~
-
-The version tag starts the Windows packaging workflow. After it succeeds, the new ZIP appears on the [releases page](https://github.com/RishiNxp/pitch-desktop/releases). Use the next unused tag for each later release. You need write access to the repository to push to it.
-
-## Build from source without packaging
-
-~~~sh
-npm ci
+npm run build
 npm run dev
 ~~~
 
+## Distribution
+
+The installed Windows app uses the native release pipeline. Publish the signed installer, detached signature and latest.json together as a windows-<version> release. Verify the version-specific asset URL and signature before marking it latest. The updater depends on all three files.
+
+This public project also supports the portable Electron build. Run **.\Build-Windows.ps1** on Windows to generate the ZIP. The portable-* tag workflow marks ZIPs as prereleases so they can never replace the installer feed. The portable app has no in-app updater.

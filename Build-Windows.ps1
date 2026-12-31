@@ -4,7 +4,7 @@ npm ci
 if ($LASTEXITCODE) { throw 'Dependency installation failed' }
 npm run build
 if ($LASTEXITCODE) { throw 'Build failed' }
-$version = '44.5.1'
+$version = '45.8.3'
 $release = "https://github.com/electron/electron/releases/download/v$version"
 $asset = "electron-v$version-win32-x64.zip"
 $stage = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString())

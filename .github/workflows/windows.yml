@@ -1,19 +1,19 @@
 name: Release Windows desktop
 on:
   push:
-    tags: ['v*']
+    tags: ['portable-*']
 permissions:
   contents: write
 jobs:
   release:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
       - run: ./Build-Windows.ps1
       - run: npm test
-      - run: gh release create "${{ github.ref_name }}" Pitch-Windows-x64.zip --verify-tag --title "Pitch for Windows ${{ github.ref_name }}" --generate-notes
+      - run: gh release create "$env:GITHUB_REF_NAME" Pitch-Windows-x64.zip --verify-tag --latest=false --prerelease --title "Pitch portable $env:GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
